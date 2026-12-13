@@ -337,6 +337,36 @@ footer a:hover{color:var(--yellow)}
 #hs-eu-cookie-confirmation #hs-eu-close-button{top:6px!important;right:6px!important;width:28px!important;height:28px!important;filter:invert(1)!important;opacity:.7!important}
 #hs-eu-cookie-confirmation #hs-eu-cookie-confirmation-inner{padding-right:34px!important}
 
+
+/* quote form opt-in */
+.q-optin{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13.5px;line-height:1.5;color:var(--body);cursor:pointer}
+.q-optin input{width:20px;height:20px;min-height:0;padding:0;margin-top:1px;accent-color:var(--black);flex-shrink:0}
+
+.perks{list-style:none;margin:14px 0 10px;padding:0;display:grid;gap:6px}
+.perks li{position:relative;padding-left:26px;font-size:15px;font-weight:600;color:var(--black)}
+.perks li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.5' fill='none' stroke='%23EDC623' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.signup .terms{font-size:12px;color:#4A4A40}
+.code{background:var(--yellow);color:var(--black);padding:1px 7px;border-radius:6px;letter-spacing:.04em;font-weight:800}
+.q-optin em{font-style:normal;color:var(--muted)}
+.q-disc{margin-top:12px;font-size:14px;color:var(--body)}
+.offer-sub{font-size:14px;color:#CFCDC4;margin-top:6px}
+
+/* mid-page offer strip */
+.offer-strip{padding:8px 0 40px}
+.offer-inner{background:var(--black);color:#fff;border-radius:20px;padding:24px 20px;display:grid;gap:16px}
+.offer-tag{display:inline-block;background:var(--yellow);color:var(--black);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.offer-strip h2{font-size:21px;line-height:1.2;font-weight:800;color:#fff}
+.offer-row{display:flex;gap:8px}
+.offer-row input{flex:1;min-width:0;min-height:48px}
+.offer-row .btn{flex-shrink:0;min-height:48px;padding:0 18px;background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.offer-note{font-size:12px;color:#B9B7AE;margin-top:8px}
+.offer-note a{color:inherit;text-decoration:underline}
+.offer-msg{display:none;font-size:13px;margin-top:6px}
+.offer-msg.bad{display:block;color:#FF8A80}
+.offer-ok{font-size:15px;color:#fff}
+.offer-ok b{color:var(--yellow)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* sticky call bar (phones) */
 .sticky-call{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--black)}
 .sticky-call a,.sticky-call button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-weight:700;font-size:15px;border:none}
@@ -457,6 +487,9 @@ footer a:hover{color:var(--yellow)}
 
   footer{padding:56px 0 48px}
   .signup{padding:72px 0}
+  .offer-strip{padding:8px 0 64px}
+  .offer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:36px 44px}
+  .offer-strip h2{font-size:28px;letter-spacing:-.01em}
   .signup-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
   .signup h2{font-size:40px;letter-spacing:-.015em}
   .signup-lead{font-size:17px}
@@ -652,6 +685,22 @@ footer a:hover{color:var(--yellow)}
   </div>
 </section>
 
+<aside class="offer-strip" aria-labelledby="offer-strip-title">
+  <div class="wrap offer-inner">
+    <div class="offer-copy">
+      <span class="offer-tag">Subscriber offers</span>
+      <h2 id="offer-strip-title">Subscribe and get a $100 credit on your first clean.</h2>
+      <p class="offer-sub">Plus seasonal specials, and $500 credit each when you refer a business that signs up.</p>
+    </div>
+    <form class="offer-form js-quick" novalidate>
+      <label class="vh" for="os-email">Email address</label>
+      <div class="offer-row"><input type="email" id="os-email" placeholder="Your email" autocomplete="email" required><button class="btn" type="submit">Get $100 credit</button></div>
+      <p class="offer-note">By subscribing you agree to receive offer emails from Smile Cleaning. Unsubscribe anytime. Offers apply to new regular cleaning contracts. One welcome credit per business. <a href="/privacy.html">Privacy</a></p>
+      <p class="offer-msg" role="status"></p>
+    </form>
+  </div>
+</aside>
+
 <section class="why" id="why-us" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <div class="why-img"><picture>
@@ -741,6 +790,7 @@ footer a:hover{color:var(--yellow)}
             <select id="suburb"><option value="">Select suburb…</option></select>
           </div>
           <div class="f-field"><label for="msg">Anything else? (size, frequency, services needed)</label><textarea id="msg"></textarea></div>
+          <label class="q-optin"><input type="checkbox" id="q-offers"><span>Subscribe me for a $100 credit on my first clean, plus seasonal specials by email. Unsubscribe anytime. <em>(New regular contracts.)</em></span></label>
           <button class="btn btn-y" type="submit">Request my free quote</button>
           <p class="f-error" id="qerror" role="alert">Something went wrong sending your request. Please try again, or call Sanglok directly on 021 179 2688.</p>
           <div class="form-foot">No obligation. We never sell your information. See our <a href="/privacy.html">privacy policy</a>.</div>
@@ -758,9 +808,11 @@ footer a:hover{color:var(--yellow)}
 <section class="signup" id="signup" aria-labelledby="signup-title">
   <div class="wrap signup-grid">
     <div>
-      <p class="eyebrow">Stay in touch</p>
-      <h2 id="signup-title">Get cleaning tips and updates.</h2>
-      <p class="signup-lead">Occasional tips, seasonal reminders and news from Smile Cleaning. No spam — unsubscribe anytime.</p>
+      <p class="eyebrow">Subscriber offers</p>
+      <h2 id="signup-title">Get a $100 credit on your first clean.</h2>
+      <p class="signup-lead">Subscribe for a $100 welcome credit, plus our seasonal specials. Refer another school or business that signs up and you both get a $500 credit.</p>
+      <ul class="perks"><li>$100 credit on your first clean</li><li>Seasonal specials, a few emails a year</li><li>$500 credit each for you and every business you refer that signs up</li></ul>
+      <p class="terms">Offers apply to new regular cleaning contracts. One welcome credit per business. Unsubscribe anytime.</p>
     </div>
     <div>
       <form class="su-form" id="suform" novalidate>
@@ -769,12 +821,12 @@ footer a:hover{color:var(--yellow)}
           <div><label class="vh" for="su-first">First name</label><input type="text" id="su-first" placeholder="First name" autocomplete="given-name"></div>
           <div><label class="vh" for="su-email">Email address</label><input type="email" id="su-email" placeholder="Email address *" autocomplete="email" required></div>
         </div>
-        <label class="su-consent" id="su-consent-wrap"><input type="checkbox" id="su-consent"><span>I agree to receive marketing messages over email from Smile Cleaning. I can unsubscribe at any time. *</span></label>
+        <label class="su-consent" id="su-consent-wrap"><input type="checkbox" id="su-consent"><span>I agree to receive emails about offers, discounts and specials from Smile Cleaning. I can unsubscribe at any time. *</span></label>
         <p class="su-small">We care about your privacy. See our <a href="/privacy.html">privacy policy</a>.</p>
-        <button class="btn" type="submit">Subscribe</button>
+        <button class="btn" type="submit">Get my $100 credit</button>
         <p class="su-msg" id="su-msg" role="alert"></p>
       </form>
-      <div class="su-form su-done" id="su-done" tabindex="-1"><b>Thanks — you're on the list.</b><span>Watch your inbox for tips and updates from Smile Cleaning.</span></div>
+      <div class="su-form su-done" id="su-done" tabindex="-1"><b>You're in — here's your $100 credit.</b><span>Use code <strong class="code">SMILE100</strong> when you request your quote. We'll also email you our seasonal specials.</span></div>
     </div>
   </div>
 </section>
@@ -798,7 +850,7 @@ footer a:hover{color:var(--yellow)}
       <a href="#services">Services</a>
       <a href="#references">References</a>
       <a href="#quote">Get a quote</a>
-      <a href="#signup">Email updates</a>
+      <a href="#signup">Subscriber offers</a>
       <a href="/privacy.html">Privacy policy</a>
       <!-- Start of HubSpot code snippet -->
       <button type="button" id="hs_show_banner_button" class="cookie-btn"
@@ -925,6 +977,7 @@ footer a:hover{color:var(--yellow)}
       facility_type: document.getElementById('ftype').value,
       location: (document.getElementById('area').value || 'Not specified') + (document.getElementById('suburb').value ? ' — ' + document.getElementById('suburb').value : ''),
       message: document.getElementById('msg').value.trim(),
+      email_offers: document.getElementById('q-offers').checked ? 'Yes - subscribed, apply $100 welcome credit (SMILE100)' : 'No',
       _subject: 'New quote request — smilecleaningltd.co.nz'
     };
     fetch('https://formspree.io/f/maqadoaq', {
@@ -933,6 +986,10 @@ footer a:hover{color:var(--yellow)}
       body: JSON.stringify(data)
     }).then(function(r){
       if(!r.ok){ throw new Error('Formspree error'); }
+      if(document.getElementById('q-offers').checked){
+        hsSubscribe(data.email, data.name.split(/\s+/)[0], 'Subscribe me for a $100 credit on my first clean, plus seasonal specials by email. Unsubscribe anytime.').catch(function(){});
+      }
+      if(document.getElementById('q-offers').checked){ var n = document.createElement('p'); n.className = 'q-disc'; n.innerHTML = 'Your <strong>$100 welcome credit</strong> is noted on your quote request.'; success.appendChild(n); }
       form.style.display = 'none';
       success.style.display = 'block';
       success.focus();
@@ -950,8 +1007,28 @@ footer a:hover{color:var(--yellow)}
   var su = document.getElementById('suform');
   var suMsg = document.getElementById('su-msg');
   var suDone = document.getElementById('su-done');
-  var CONSENT_TEXT = 'I agree to receive marketing messages over email from Smile Cleaning. I can unsubscribe at any time.';
+  var CONSENT_TEXT = 'I agree to receive emails about offers, discounts and specials from Smile Cleaning. I can unsubscribe at any time.';
   function hutk(){ var m = document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/); return m ? m[1] : undefined; }
+  function markSubscribed(){ try{ localStorage.setItem('sc_offers', 'subscribed'); }catch(e){} }
+  function hsSubscribe(emailVal, firstVal, consentText){
+    var fields = [{ objectTypeId: '0-1', name: 'email', value: emailVal }];
+    if(firstVal){ fields.push({ objectTypeId: '0-1', name: 'firstname', value: firstVal.slice(0, 100) }); }
+    var ctx = { pageUri: location.href, pageName: document.title };
+    var t = hutk(); if(t){ ctx.hutk = t; }
+    return fetch('https://api-ap1.hsforms.com/submissions/v3/integration/submit/443970798/53b9d66d-4f30-4722-813a-77c4b16ebf49', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: fields,
+        context: ctx,
+        legalConsentOptions: { consent: {
+          consentToProcess: true,
+          text: 'I agree to allow Smile Cleaning Ltd to store and process my personal data.',
+          communications: [{ value: true, subscriptionTypeId: 4309206729, text: consentText }]
+        } }
+      })
+    }).then(function(r){ if(!r.ok){ throw new Error('HubSpot ' + r.status); } markSubscribed(); return r; });
+  }
   su.addEventListener('submit', function(e){
     e.preventDefault();
     suMsg.className = 'su-msg'; suMsg.textContent = '';
@@ -971,27 +1048,10 @@ footer a:hover{color:var(--yellow)}
     if(document.getElementById('su-company').value){ su.style.display = 'none'; suDone.style.display = 'block'; return; }
     var btn = su.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Subscribing…';
-    var fields = [{ objectTypeId: '0-1', name: 'email', value: email.value.trim() }];
-    if(first.value.trim()){ fields.push({ objectTypeId: '0-1', name: 'firstname', value: first.value.trim().slice(0, 100) }); }
-    var ctx = { pageUri: location.href, pageName: document.title };
-    var t = hutk(); if(t){ ctx.hutk = t; }
-    fetch('https://api-ap1.hsforms.com/submissions/v3/integration/submit/443970798/53b9d66d-4f30-4722-813a-77c4b16ebf49', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fields: fields,
-        context: ctx,
-        legalConsentOptions: { consent: {
-          consentToProcess: true,
-          text: 'I agree to allow Smile Cleaning Ltd to store and process my personal data.',
-          communications: [{ value: true, subscriptionTypeId: 4309206729, text: CONSENT_TEXT }]
-        } }
-      })
-    }).then(function(r){
-      if(!r.ok){ throw new Error('HubSpot ' + r.status); }
+    hsSubscribe(email.value.trim(), first.value.trim(), CONSENT_TEXT).then(function(){
       su.style.display = 'none'; suDone.style.display = 'block'; suDone.focus();
     }).catch(function(){
-      btn.disabled = false; btn.textContent = 'Subscribe';
+      btn.disabled = false; btn.textContent = 'Get my $100 credit';
       suMsg.className = 'su-msg bad';
       suMsg.textContent = 'Sorry, that didn\'t go through. Please try again in a moment.';
     });
@@ -1001,6 +1061,26 @@ footer a:hover{color:var(--yellow)}
     el.addEventListener('input', function(){ el.classList.remove('err'); document.getElementById('su-consent-wrap').classList.remove('err'); });
     el.addEventListener('change', function(){ document.getElementById('su-consent-wrap').classList.remove('err'); });
   });
+
+  /* Quick signup forms (mid-page strip + corner card) */
+  var QUICK_CONSENT = 'By subscribing you agree to receive offer emails from Smile Cleaning. Unsubscribe anytime.';
+  document.querySelectorAll('.js-quick').forEach(function(f){
+    var inp = f.querySelector('input[type="email"]'), btn = f.querySelector('button'), msg = f.querySelector('.offer-msg');
+    inp.addEventListener('input', function(){ inp.classList.remove('err'); msg.className = 'offer-msg'; msg.textContent = ''; });
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = inp.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ inp.classList.add('err'); msg.className = 'offer-msg bad'; msg.textContent = 'Please enter a valid email address.'; inp.focus(); return; }
+      btn.disabled = true; btn.textContent = '…';
+      hsSubscribe(v, '', QUICK_CONSENT).then(function(){
+        f.innerHTML = '<p class="offer-ok"><b>You\'re in — $100 credit.</b> Use code <strong class="code">SMILE100</strong> when you request your quote.</p>';
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = 'Get $100 credit';
+        msg.className = 'offer-msg bad'; msg.textContent = 'Sorry, that didn\'t go through. Please try again.';
+      });
+    });
+  });
+
 
   /* Auckland area → suburb */
   var SUBURBS = {
